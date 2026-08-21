@@ -1,1 +1,75 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Asah Otak Super - MTK & Sains</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
 
+  <div class="game-card">
+    <div class="header">
+      <h1>Asah Otak Super</h1>
+      <p>Uji kemampuanmu di bidang Matematika, Fisika, Sejarah, dan Sains!</p>
+    </div>
+
+    <!-- Tampilan Pilih Tingkat -->
+    <div id="level-selection" class="screen active">
+      <h2>Pilih Tingkat Kesulitan:</h2>
+      <div class="level-buttons">
+        <button onclick="startGame('easy')" class="btn btn-easy">
+          🟢 Ringan
+          <span>Sejarah & MTK Dasar</span>
+        </button>
+        <button onclick="startGame('medium')" class="btn btn-medium">
+          🟡 Sedang
+          <span>Fisika & Sains Umum</span>
+        </button>
+        <button onclick="startGame('hard')" class="btn btn-hard">
+          🔴 Susah
+          <span>Campuran Level Ahli</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Tampilan Loading (Animasi Baru) -->
+    <div id="loading-screen" class="screen" style="display: none;">
+      <div class="loader-container">
+        <div class="spinner"></div>
+        <div class="brain-icon">🧠</div>
+      </div>
+      <h2 style="color: #0284c7;">Meracik Soal...</h2>
+      <p id="loading-message" style="color: #64748b; font-size: 14px; margin-top: 10px; font-weight: 600;">Menyiapkan AI...</p>
+    </div>
+
+    <!-- Tampilan Permainan -->
+    <div id="quiz-screen" class="screen">
+      <div class="quiz-header">
+        <span id="level-badge" class="badge">Level</span>
+        <span id="score-text">Skor: 0</span>
+      </div>
+
+      <div class="question-box">
+        <p id="question-text">Pertanyaan akan muncul di sini...</p>
+      </div>
+
+      <div id="options-container" class="options-grid"></div>
+      
+      <p id="feedback-text" class="feedback"></p>
+    </div>
+
+    <!-- Tampilan Hasil Akhir -->
+    <div id="result-screen" class="screen">
+      <h2>Permainan Selesai!</h2>
+      <p class="final-score-label">Skor Akhir Lu:</p>
+      <div id="final-score" class="score-display">0</div>
+      <p id="result-message"></p>
+      <button onclick="showLevelSelection()" class="btn btn-primary">Main Lagi</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
